@@ -27,11 +27,13 @@ jobs:
             libncursesw5-dev libtinfo5 \
             cmake libltdl-dev
 
+
       - name: Install Buildozer
         run: |
           python3 -m venv .venv
-          .venv/bin/pip install --upgrade pip
-          .venv/bin/pip install buildozer cython==0.29.36
+          .venv/bin/python -m pip install --upgrade pip setuptools wheel
+          .venv/bin/python -m pip install "Cython==0.29.36" buildozer
+
           
       - name: Build APK
         run: |
